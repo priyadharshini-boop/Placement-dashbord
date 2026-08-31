@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Placement Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Form */
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .form-container h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .add-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #1e40af;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .table-container h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .placed {
+            color: green;
+            font-weight: bold;
+        }
+
+        .not-placed {
+            color: red;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #991b1b;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Jai Shri Ram Engineering College</h1>
+        <p>Student Placement Dashboard</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Student Registration Form -->
+        <div class="form-container">
+            <h2>Student Registration Form</h2>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <input type="text" id="name"
+                        placeholder="Enter Student Name">
+
+                    <input type="text" id="registerNo"
+                        placeholder="Enter Register Number">
+
+                    <input type="text" id="department"
+                        placeholder="Enter Department">
+
+                    <input type="number" id="cgpa"
+                        placeholder="Enter CGPA"
+                        step="0.1">
+
+                    <select id="status">
+                        <option value="">Select Placement Status</option>
+                        <option value="Placed">Placed</option>
+                        <option value="Not Placed">Not Placed</option>
+                    </select>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    Add Student
+                </button>
+
+            </form>
+        </div>
+
+
+        <!-- Dashboard Statistics -->
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Placed Students</h3>
+                <p id="placedStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Not Placed Students</h3>
+                <p id="notPlacedStudents">0</p>
+            </div>
+
+        </div>
+
+
+        <!-- Student Table -->
+        <div class="table-container">
+
+            <h2>Student Table</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Register No</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>CGPA</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    <!-- Students will appear here -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const form = document.getElementById("studentForm");
+        const studentTable = document.getElementById("studentTable");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get values
+            let name = document.getElementById("name").value.trim();
+            let registerNo = document.getElementById("registerNo").value.trim();
+            let department = document.getElementById("department").value.trim();
+            let cgpa = document.getElementById("cgpa").value.trim();
+            let status = document.getElementById("status").value;
+
+
+            // Validate empty fields
+            if (
+                name === "" ||
+                registerNo === "" ||
+                department === "" ||
+                cgpa === "" ||
+                status === ""
+            ) {
+                alert("Please fill all the fields!");
+                return;
+            }
+
+
+            // Validate CGPA
+            if (cgpa < 0 || cgpa > 10) {
+                alert("CGPA must be between 0 and 10!");
+                return;
+            }
+
+
+            // Create new row
+            let row = document.createElement("tr");
+
+
+            // Status style
+            let statusClass = "";
+
+            if (status === "Placed") {
+                statusClass = "placed";
+            }
+            else {
+                statusClass = "not-placed";
+            }
+
+
+            row.innerHTML = `
+                <td>${registerNo}</td>
+                <td>${name}</td>
+                <td>${department}</td>
+                <td>${cgpa}</td>
+                <td class="${statusClass}">${status}</td>
+                <td>
+                    <button class="delete-btn">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+
+            // Add row to table
+            studentTable.appendChild(row);
+
+
+            // Delete student
+            row.querySelector(".delete-btn").addEventListener("click", function() {
+
+                row.remove();
+                updateCount();
+
+            });
+
+
+            // Update counts
+            updateCount();
+
+
+            // Clear form
+            form.reset();
+
+        });
+
+
+        // Function to update dashboard count
+        function updateCount() {
+
+            let rows = studentTable.querySelectorAll("tr");
+
+            let total = rows.length;
+            let placed = 0;
+            let notPlaced = 0;
+
+
+            rows.forEach(function(row) {
+
+                let status = row.cells[4].textContent;
+
+                if (status === "Placed") {
+                    placed++;
+                }
+                else if (status === "Not Placed") {
+                    notPlaced++;
+                }
+
+            });
+
+
+            document.getElementById("totalStudents").textContent = total;
+            document.getElementById("placedStudents").textContent = placed;
+            document.getElementById("notPlacedStudents").textContent = notPlaced;
+
+        }
+
+    </script>
+
+</body>
+</html>
